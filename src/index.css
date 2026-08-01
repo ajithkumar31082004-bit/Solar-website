@@ -1,0 +1,877 @@
+/* ============================================================
+   GLOBAL CSS – SolarTech Enterprise Platform
+   Design System: Glassmorphism | Dark Mode | Premium UI
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ─── CSS CUSTOM PROPERTIES ─────────────────────────────────── */
+:root {
+  /* Colors */
+  --solar-yellow: #FDB813;
+  --solar-yellow-glow: rgba(253, 184, 19, 0.4);
+  --sky-blue: #2563EB;
+  --sky-blue-glow: rgba(37, 99, 235, 0.4);
+  --accent-green: #10B981;
+  --accent-green-glow: rgba(16, 185, 129, 0.4);
+
+  /* Light Mode */
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F1F5F9;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 600ms ease;
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Dark Mode Variables */
+.dark {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #0F172A;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #64748B;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(30, 41, 59, 0.8);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* ─── BASE RESET & TYPOGRAPHY ───────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+/* ─── CUSTOM SCROLLBAR ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--solar-yellow), var(--sky-blue));
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--solar-yellow);
+}
+
+/* ─── SELECTION ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(253, 184, 19, 0.3);
+  color: var(--text-primary);
+}
+
+/* ─── GLASSMORPHISM COMPONENTS ──────────────────────────────── */
+@layer components {
+
+  /* Glass Card */
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .glass-card-hover {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    transition: all 300ms ease;
+  }
+  .glass-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(253, 184, 19, 0.3);
+  }
+
+  /* Glass Navbar */
+  .glass-nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  /* Solar Gradient Text */
+  .gradient-text-solar {
+    background: linear-gradient(135deg, #FDB813, #FF8C42);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-blue {
+    background: linear-gradient(135deg, #2563EB, #7C3AED);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-green {
+    background: linear-gradient(135deg, #10B981, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-white {
+    background: linear-gradient(135deg, #FFFFFF, #CBD5E1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow Effects */
+  .glow-solar {
+    box-shadow: 0 0 30px var(--solar-yellow-glow), 0 0 60px rgba(253, 184, 19, 0.1);
+  }
+  .glow-blue {
+    box-shadow: 0 0 30px var(--sky-blue-glow), 0 0 60px rgba(37, 99, 235, 0.1);
+  }
+  .glow-green {
+    box-shadow: 0 0 30px var(--accent-green-glow), 0 0 60px rgba(16, 185, 129, 0.1);
+  }
+
+  /* Premium Button */
+  .btn-solar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    overflow: hidden;
+    transition: all 300ms ease;
+    background: linear-gradient(135deg, #FDB813, #FF8C42);
+    color: #0F172A;
+    box-shadow: 0 4px 20px rgba(253, 184, 19, 0.4);
+  }
+  .btn-solar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(253, 184, 19, 0.6);
+  }
+  .btn-solar:active {
+    transform: translateY(0);
+  }
+
+  .btn-solar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+  .btn-solar:hover::before {
+    left: 100%;
+  }
+
+  .btn-glass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    overflow: hidden;
+    transition: all 300ms ease;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+  }
+  .btn-glass:hover {
+    transform: translateY(-2px);
+    background: rgba(253, 184, 19, 0.1);
+    border-color: rgba(253, 184, 19, 0.4);
+    box-shadow: 0 8px 30px rgba(253, 184, 19, 0.2);
+  }
+
+  /* Section Spacing */
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px) {
+    .section-padding {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .container-custom {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Gradient Backgrounds */
+  .bg-hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #0F172A 100%);
+  }
+
+  .bg-solar-gradient {
+    background: linear-gradient(135deg, rgba(253,184,19,0.1), rgba(37,99,235,0.05));
+  }
+
+  /* Skeleton Loader */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--bg-tertiary) 25%,
+      rgba(255,255,255,0.05) 50%,
+      var(--bg-tertiary) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  /* Input Fields */
+  .input-premium {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 300ms ease;
+    outline: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+  }
+  .input-premium:focus {
+    border-color: var(--solar-yellow);
+    box-shadow: 0 0 0 3px var(--solar-yellow-glow);
+  }
+  .input-premium::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* Tag / Badge */
+  .tag-solar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(253, 184, 19, 0.1);
+    color: #FDB813;
+    border: 1px solid rgba(253, 184, 19, 0.2);
+  }
+
+  .tag-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(37, 99, 235, 0.1);
+    color: #60A5FA;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+  }
+
+  .tag-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.1);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  /* Divider */
+  .divider-solar {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--solar-yellow), transparent);
+    opacity: 0.3;
+  }
+
+  /* Section Label */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: rgba(253, 184, 19, 0.1);
+    color: #FDB813;
+    border: 1px solid rgba(253, 184, 19, 0.2);
+  }
+
+  /* Number Badge */
+  .number-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FDB813, #FF8C42);
+    color: #0F172A;
+  }
+
+  /* Avatar */
+  .avatar {
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 2px solid rgba(253, 184, 19, 0.3);
+    box-shadow: 0 0 20px rgba(253, 184, 19, 0.2);
+  }
+
+  /* Animated border */
+  .border-animated {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .border-animated::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(135deg, #FDB813, #2563EB, #10B981, #FDB813);
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: gradientShift 4s linear infinite;
+    border-radius: inherit;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    width: 1.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    border-width: 2px;
+    border-style: solid;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 0.25rem;
+    border-color: rgba(253, 184, 19, 0.5);
+  }
+  .scroll-indicator::after {
+    content: '';
+    width: 4px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--solar-yellow);
+    animation: scrollBounce 2s infinite;
+  }
+}
+
+/* ─── UTILITY LAYERS ────────────────────────────────────────── */
+@layer utilities {
+  .text-gradient-solar {
+    background: linear-gradient(135deg, #FDB813, #FF8C42);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .clip-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .text-fill-transparent {
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ─── KEYFRAME ANIMATIONS ───────────────────────────────────── */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(253,184,19,0.2); }
+  50% { box-shadow: 0 0 60px rgba(253,184,19,0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.5; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes solarRay {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes energyFlow {
+  0% { stroke-dashoffset: 1000; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes particleRise {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-200px) translateX(var(--tx, 20px)) scale(0); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rotateSun {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counterUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── PAGE TRANSITION ───────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.page-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.page-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* ─── RESPONSIVE TYPOGRAPHY ─────────────────────────────────── */
+.text-hero {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.text-page-hero {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.text-section-title {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.text-card-title {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ─── FOCUS STYLES ──────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--solar-yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── SMOOTH TRANSITIONS FOR THEME ─────────────────────────── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Override to avoid fighting with animations */
+.no-transition,
+.no-transition * {
+  transition: none !important;
+}
+
+/* ─── THREE.JS CANVAS ───────────────────────────────────────── */
+canvas {
+  display: block;
+}
+
+/* ─── REACT HOT TOAST OVERRIDES ─────────────────────────────── */
+.toast-solar {
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ─── CHART OVERRIDES ───────────────────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* ─── LOADER ────────────────────────────────────────────────── */
+.loader-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(253, 184, 19, 0.2);
+  border-top-color: var(--solar-yellow);
+  border-radius: 50%;
+  animation: spinSlow 0.8s linear infinite;
+}
+
+/* ─── SOLAR PULSE RING ──────────────────────────────────────── */
+.pulse-ring {
+  position: relative;
+}
+.pulse-ring::before,
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid var(--solar-yellow);
+  animation: pulseRing 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+.pulse-ring::after {
+  animation-delay: 1s;
+}
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* ─── SLICK CAROUSEL OVERRIDES ──────────────────────────────── */
+.slick-dots li button:before {
+  color: var(--solar-yellow) !important;
+  font-size: 8px !important;
+}
+.slick-prev:before,
+.slick-next:before {
+  color: var(--solar-yellow) !important;
+}
+
+/* ─── MAP OVERRIDES ─────────────────────────────────────────── */
+.leaflet-container {
+  border-radius: 16px;
+  z-index: 0;
+}
+
+/* ─── PRINT STYLES ──────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}
+
+/* ─── MOBILE RESPONSIVENESS SYSTEM ──────────────────────────── */
+
+/* ── Touch Targets (min 44px for iOS compliance) ── */
+button, a, [role="button"], input[type="submit"], input[type="button"] {
+  min-height: 44px;
+}
+/* Override for icon-only small buttons */
+.icon-btn-sm { min-height: unset; }
+
+/* ── Prevent horizontal overflow on all screens ── */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ── Text-hero mobile scale ── */
+@media (max-width: 639px) {
+  .text-hero {
+    font-size: clamp(1.9rem, 8.5vw, 2.8rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .text-section-title {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    line-height: 1.2;
+  }
+}
+
+/* ── Glass card – reduce padding on mobile ── */
+@media (max-width: 639px) {
+  .glass-card {
+    border-radius: 16px;
+  }
+  .section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* ── CTA Buttons – full-width on smallest screens ── */
+@media (max-width: 479px) {
+  .btn-solar, .btn-glass {
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* ── Product Cards – prevent image overflow ── */
+.product-image-container {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* ── Recharts – responsive charts ── */
+.recharts-responsive-container {
+  max-width: 100%;
+}
+
+/* ── Dashboard sidebar – collapse on mobile ── */
+@media (max-width: 1023px) {
+  aside.sidebar-fixed {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  aside.sidebar-fixed.open {
+    transform: translateX(0);
+  }
+}
+
+/* ── Input fields – 16px min font to prevent iOS zoom ── */
+input, select, textarea {
+  font-size: 16px !important;
+}
+@media (min-width: 640px) {
+  input, select, textarea {
+    font-size: inherit !important;
+  }
+}
+
+/* ── Hero badge – smaller on mobile ── */
+@media (max-width: 639px) {
+  .hero-badge {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.75rem;
+  }
+}
+
+/* ── Ensure images don't exceed containers ── */
+img, svg {
+  max-width: 100%;
+}
+
+/* ── Better tap highlight on mobile ── */
+* {
+  -webkit-tap-highlight-color: rgba(253, 184, 19, 0.15);
+}
+
+/* ── Navbar right actions - ensure sign in link shows on mobile ── */
+@media (max-width: 639px) {
+  .navbar-auth-links {
+    display: none;
+  }
+}
+
+/* ── Full-page mobile sections ── */
+@media (max-width: 767px) {
+  .container-custom {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .grid-mobile-1 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Feature cards reduce padding on mobile ── */
+@media (max-width: 639px) {
+  .feature-card-padding {
+    padding: 1.25rem !important;
+  }
+}
+
+/* ── Footer grid collapse ── */
+@media (max-width: 767px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+}
+
+/* ── Three.js canvas – constrain height on mobile ── */
+@media (max-width: 767px) {
+  canvas {
+    max-height: 100vh;
+  }
+}
+
+/* ── Bottom padding for mobile chatbot widget ── */
+@media (max-width: 639px) {
+  .chatbot-widget-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .chatbot-window {
+    width: calc(100vw - 2rem) !important;
+    max-width: 380px !important;
+  }
+}
+
+/* ── Testimonial cards – full width on mobile ── */
+@media (max-width: 767px) {
+  .testimonial-card {
+    max-width: 100%;
+    margin: 0 !important;
+  }
+}
+
+/* ── Floating nav badge ── */
+@media (max-width: 1023px) {
+  .nav-badge {
+    font-size: 0.6rem;
+  }
+}
+
