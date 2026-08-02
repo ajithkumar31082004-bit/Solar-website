@@ -69,7 +69,7 @@ const EMICalculator: React.FC = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Hero */}
-      <section className="pt-32 pb-16 bg-[#0F172A] relative overflow-hidden">
+      <section className="pt-36 sm:pt-40 lg:pt-44 pb-16 bg-[#0F172A] relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(253,184,19,0.06)_0%,transparent_60%)]" />
         <div className="container-custom px-4 text-center relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
@@ -202,9 +202,9 @@ const EMICalculator: React.FC = () => {
                   {/* Result Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {[
-                      { label: 'Monthly EMI', value: `₹${Math.round(result.emi).toLocaleString('en-IN')}`, color: '#FDB813', icon: <DollarSign size={20} /> },
-                      { label: 'Total Interest', value: `₹${Math.round(result.totalInterest).toLocaleString('en-IN')}`, color: '#2563EB', icon: <TrendingUp size={20} /> },
-                      { label: 'Total Payment', value: `₹${Math.round(result.totalPayment).toLocaleString('en-IN')}`, color: '#10B981', icon: <Zap size={20} /> },
+                      { label: 'Monthly EMI', value: `₹${Math.round(result.emi).toLocaleString('en-IN')}`, color: '#FDB813', Icon: DollarSign },
+                      { label: 'Total Interest', value: `₹${Math.round(result.totalInterest).toLocaleString('en-IN')}`, color: '#2563EB', Icon: TrendingUp },
+                      { label: 'Total Payment', value: `₹${Math.round(result.totalPayment).toLocaleString('en-IN')}`, color: '#10B981', Icon: Zap },
                     ].map((item) => (
                       <motion.div
                         key={item.label}
@@ -213,7 +213,7 @@ const EMICalculator: React.FC = () => {
                         className="glass-card p-5 text-center"
                       >
                         <div className="inline-flex p-2.5 rounded-xl mb-3" style={{ background: `${item.color}15`, color: item.color }}>
-                          {item.icon}
+                          <item.Icon size={20} />
                         </div>
                         <div className="text-xl font-display font-black" style={{ color: item.color }}>{item.value}</div>
                         <p className="text-[var(--text-muted)] text-xs mt-1">{item.label}</p>

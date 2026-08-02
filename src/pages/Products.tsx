@@ -123,40 +123,42 @@ const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
         className="glass-card overflow-hidden group h-full flex flex-col"
       >
         {/* Image */}
-        <div className="relative aspect-[4/3] bg-gradient-to-br from-[var(--bg-secondary)] to-[var(--bg-tertiary)] flex items-center justify-center overflow-hidden">
+        <div className="relative aspect-[4/3] bg-[#0F172A] flex items-center justify-center overflow-hidden border-b border-white/5">
           {/* Product Graphic Render */}
           <ProductGraphic category={product.category} className="w-36 h-36 transition-transform duration-300 group-hover:scale-110" />
 
           {/* Badges */}
           {product.badge && (
             <div
-              className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase text-white"
+              className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase text-white shadow-md z-10"
               style={{ background: badgeColors[product.badge] }}
             >
               {product.badge}
             </div>
           )}
           {discount > 0 && (
-            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500 text-white">
+            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500 text-white shadow-md z-10">
               -{discount}%
             </div>
           )}
 
           {/* Action buttons on hover */}
-          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
+          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3 z-20">
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setWishlist(!wishlist)}
-              className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center"
+              className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30"
+              title="Add to wishlist"
             >
-              <Heart size={16} className={wishlist ? 'text-red-400 fill-red-400' : 'text-white'} />
+              <Heart size={16} className={wishlist ? 'text-red-500 fill-red-500' : 'text-white'} />
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setQuickView(true)}
-              className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center"
+              className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30"
+              title="Quick view"
             >
               <Eye size={16} className="text-white" />
             </motion.button>
@@ -164,7 +166,8 @@ const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => { addItem(product); toast.success('Added to cart!') }}
-              className="w-10 h-10 rounded-full bg-[#FDB813] flex items-center justify-center"
+              className="w-10 h-10 rounded-full bg-[#FDB813] flex items-center justify-center shadow-lg"
+              title="Add to cart"
             >
               <ShoppingCart size={16} className="text-[#0F172A]" />
             </motion.button>
@@ -173,42 +176,45 @@ const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
 
         {/* Content */}
         <div className="p-5 flex flex-col flex-1">
-          <p className="text-[var(--text-muted)] text-xs font-semibold uppercase tracking-wider mb-1">
+          <p className="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">
             {product.brand}
           </p>
-          <h3 className="font-bold text-[var(--text-primary)] text-sm mb-2 line-clamp-2 leading-tight">
+          <h3 className="font-bold text-[var(--text-primary)] text-sm mb-2.5 line-clamp-2 leading-snug">
             {product.name}
           </h3>
 
-          {/* Specs */}
+          {/* Specs badges */}
           <div className="flex flex-wrap gap-1.5 mb-3">
             {[product.capacity, product.efficiency, product.warranty].map((spec) => (
-              <span key={spec} className="tag-solar text-[10px]">{spec}</span>
+              <span key={spec} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FDB813]/15 text-[#D97706] dark:text-[#FDB813] border border-[#FDB813]/30">
+                {spec}
+              </span>
             ))}
           </div>
 
           {/* Rating */}
           <div className="flex items-center gap-1.5 mb-4">
-            <div className="flex">
+            <div className="flex items-center">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}
-                  size={12}
-                  className={i < Math.floor(product.rating) ? 'text-[#FDB813]' : 'text-gray-300'}
-                  fill={i < Math.floor(product.rating) ? '#FDB813' : 'transparent'}
+                  size={13}
+                  className={i < Math.floor(product.rating) ? 'text-[#F59E0B] fill-[#F59E0B]' : 'text-gray-300 dark:text-gray-600'}
                 />
               ))}
             </div>
-            <span className="text-[var(--text-muted)] text-xs">({product.reviewCount})</span>
+            <span className="text-xs font-semibold text-[var(--text-secondary)]">
+              {product.rating} <span className="text-[var(--text-muted)] font-normal">({product.reviewCount})</span>
+            </span>
           </div>
 
           {/* Price */}
-          <div className="flex items-center gap-3 mb-4 mt-auto">
-            <span className="text-xl font-display font-bold text-[#FDB813]">
+          <div className="flex items-baseline gap-2 mb-4 mt-auto">
+            <span className="text-2xl font-display font-bold text-[#D97706] dark:text-[#FDB813]">
               ₹{product.price.toLocaleString('en-IN')}
             </span>
             {product.originalPrice && (
-              <span className="text-sm text-[var(--text-muted)] line-through">
+              <span className="text-xs text-[var(--text-muted)] line-through">
                 ₹{product.originalPrice.toLocaleString('en-IN')}
               </span>
             )}
@@ -254,45 +260,54 @@ const Products: React.FC = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Hero */}
-      <section className="pt-32 pb-16 bg-[#0F172A] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(253,184,19,0.06)_0%,transparent_60%)]" />
+      <section className="pt-36 sm:pt-40 lg:pt-44 pb-16 bg-[#0F172A] relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(253,184,19,0.08)_0%,transparent_60%)]" />
         <div className="container-custom px-4 text-center relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 section-label mb-6">
             <Zap size={12} /> Product Catalog
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="text-hero text-white mb-4">
+            className="text-page-hero text-white mb-4">
             Premium Solar <span className="gradient-text-solar">Products</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
-            className="text-white/60 max-w-xl mx-auto">
+            className="text-white/70 max-w-xl mx-auto text-base sm:text-lg">
             Browse India's largest collection of certified solar panels, inverters, batteries, and complete systems.
           </motion.p>
         </div>
       </section>
 
       {/* Search & Filters */}
-      <section className="bg-[var(--bg-secondary)] border-b border-[var(--border-color)] sticky top-16 z-30 py-4">
+      <section className="bg-[var(--bg-secondary)] border-b border-[var(--border-color)] sticky top-16 z-30 py-4 shadow-sm">
         <div className="container-custom px-4">
           <div className="flex flex-wrap items-center gap-3">
             {/* Search */}
-            <div className="relative flex-1 min-w-[200px]">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
+            <div className="relative flex-1 min-w-[240px]">
+              <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none z-10" />
               <input
                 type="text"
                 placeholder="Search products, brands..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="input-premium pl-9 text-sm"
+                className="input-premium text-sm font-medium"
+                style={{ paddingLeft: '2.75rem' }}
               />
+              {search && (
+                <button
+                  onClick={() => setSearch('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                >
+                  <X size={14} />
+                </button>
+              )}
             </div>
 
             {/* Category Filter */}
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="input-premium text-sm w-auto min-w-[160px]"
+              className="input-premium text-sm w-auto min-w-[160px] font-medium"
             >
               {categories.map(c => (
                 <option key={c.value} value={c.value}>{c.label}</option>
@@ -303,7 +318,7 @@ const Products: React.FC = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="input-premium text-sm w-auto min-w-[160px]"
+              className="input-premium text-sm w-auto min-w-[160px] font-medium"
             >
               <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -314,26 +329,26 @@ const Products: React.FC = () => {
 
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-sm font-medium text-[var(--text-secondary)] hover:text-[#FDB813] transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-sm font-semibold text-[var(--text-primary)] hover:text-[#FDB813] hover:border-[#FDB813]/40 transition-all shadow-sm"
             >
               <SlidersHorizontal size={15} /> Filters
             </button>
 
-            <span className="text-[var(--text-muted)] text-sm ml-auto">
+            <span className="text-[var(--text-secondary)] text-sm font-semibold ml-auto">
               {filtered.length} products
             </span>
           </div>
 
           {/* Category pills */}
-          <div className="flex flex-wrap gap-2 mt-3">
+          <div className="flex flex-wrap gap-2 mt-3.5">
             {categories.map(c => (
               <button
                 key={c.value}
                 onClick={() => setCategory(c.value)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                   category === c.value
-                    ? 'bg-[#FDB813] text-[#0F172A]'
-                    : 'bg-[var(--bg-primary)] text-[var(--text-muted)] hover:text-[#FDB813] border border-[var(--border-color)]'
+                    ? 'bg-[#FDB813] text-[#0F172A] shadow-md scale-105'
+                    : 'bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[#FDB813] hover:border-[#FDB813]/40 border border-[var(--border-color)]'
                 }`}
               >
                 {c.label}

@@ -14,17 +14,17 @@ const timeline = [
 ]
 
 const values = [
-  { icon: <Zap size={24} />, title: 'Innovation First', desc: 'Leveraging AI, IoT, and advanced WebGL monitoring for ultimate efficiency.', color: '#FDB813' },
-  { icon: <Shield size={24} />, title: 'Uncompromising Quality', desc: 'Tier-1 components, certified technicians, and rigorous quality testing.', color: '#2563EB' },
-  { icon: <Heart size={24} />, title: 'Customer Obsession', desc: '24/7 dedicated support and transparent pricing with zero hidden fees.', color: '#10B981' },
-  { icon: <Award size={24} />, title: 'Sustainability', desc: 'Committed to accelerating India\'s transition to 100% clean green energy.', color: '#FF8C42' },
+  { Icon: Zap, title: 'Innovation First', desc: 'Leveraging AI, IoT, and advanced WebGL monitoring for ultimate efficiency.', color: '#FDB813' },
+  { Icon: Shield, title: 'Uncompromising Quality', desc: 'Tier-1 components, certified technicians, and rigorous quality testing.', color: '#2563EB' },
+  { Icon: Heart, title: 'Customer Obsession', desc: '24/7 dedicated support and transparent pricing with zero hidden fees.', color: '#10B981' },
+  { Icon: Award, title: 'Sustainability', desc: 'Committed to accelerating India\'s transition to 100% clean green energy.', color: '#FF8C42' },
 ]
 
 const About: React.FC = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Hero */}
-      <section className="pt-32 pb-20 bg-[#0F172A] relative overflow-hidden">
+      <section className="pt-36 sm:pt-40 lg:pt-44 pb-20 bg-[#0F172A] relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(253,184,19,0.08)_0%,transparent_60%)]" />
         <div className="container-custom px-4 text-center relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
@@ -122,7 +122,7 @@ const About: React.FC = () => {
               <TiltCard key={v.title} glowColor={`${v.color}40`} intensity={8}>
                 <div className="glass-card p-6 h-full text-center">
                   <div className="p-3 rounded-xl inline-flex mb-4" style={{ background: `${v.color}15`, color: v.color }}>
-                    {v.icon}
+                    <v.Icon size={24} />
                   </div>
                   <h3 className="font-bold text-[var(--text-primary)] mb-2">{v.title}</h3>
                   <p className="text-[var(--text-secondary)] text-sm leading-relaxed">{v.desc}</p>

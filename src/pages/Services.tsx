@@ -11,7 +11,7 @@ import TiltCard from '@/components/ui/TiltCard'
 const services = [
   {
     id: 'residential',
-    icon: <Home size={32} />,
+    Icon: Home,
     title: 'Residential Solar',
     subtitle: 'For Homes & Apartments',
     description: 'Transform your home with smart solar energy. We design and install customized solar systems from 1kW to 20kW with battery backup, net metering, and AI monitoring to maximize your savings.',
@@ -32,7 +32,7 @@ const services = [
   },
   {
     id: 'commercial',
-    icon: <Building2 size={32} />,
+    Icon: Building2,
     title: 'Commercial Solar',
     subtitle: 'Offices, Malls & Complexes',
     description: 'Reduce operational costs significantly for your commercial establishment. Our commercial solar solutions range from 20kW to 500kW with advanced monitoring and automated reporting.',
@@ -53,7 +53,7 @@ const services = [
   },
   {
     id: 'industrial',
-    icon: <Factory size={32} />,
+    Icon: Factory,
     title: 'Industrial Solar',
     subtitle: 'Factories & Manufacturing',
     description: 'Enterprise-grade solar solutions for large-scale industrial facilities. We install MW-scale systems with dedicated energy management, SCADA integration, and 24/7 remote monitoring.',
@@ -74,7 +74,7 @@ const services = [
   },
   {
     id: 'government',
-    icon: <Landmark size={32} />,
+    Icon: Landmark,
     title: 'Government Projects',
     subtitle: 'PSU, Schools & Hospitals',
     description: 'Specialized solar turnkey projects for government institutions. We handle DPR, tender support, MNRE coordination, subsidy paperwork, and complete project documentation.',
@@ -95,7 +95,7 @@ const services = [
   },
   {
     id: 'maintenance',
-    icon: <Wrench size={32} />,
+    Icon: Wrench,
     title: 'Maintenance & AMC',
     subtitle: 'Keep Your System Peak Performing',
     description: 'Protect your solar investment with our comprehensive Annual Maintenance Contract. AI-powered remote monitoring detects issues before they cause downtime, with certified technician visits.',
@@ -126,7 +126,7 @@ const Services: React.FC = () => {
       exit={{ opacity: 0 }}
     >
       {/* Hero */}
-      <section className="pt-32 pb-20 bg-[#0F172A] relative overflow-hidden">
+      <section className="pt-36 sm:pt-40 lg:pt-44 pb-16 bg-[#0F172A] relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(253,184,19,0.08)_0%,transparent_60%)]" />
         <div className="container-custom px-4 relative text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
@@ -134,11 +134,11 @@ const Services: React.FC = () => {
             <Zap size={12} /> Our Services
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="text-hero text-white mb-5">
+            className="text-page-hero text-white mb-5">
             Solar Solutions for <span className="gradient-text-solar">Every Scale</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-            className="text-white/60 max-w-2xl mx-auto text-lg">
+            className="text-white/70 max-w-2xl mx-auto text-base sm:text-lg">
             From a single rooftop to an entire industrial campus — SolarTech delivers end-to-end solar solutions with cutting-edge technology and unmatched service.
           </motion.p>
         </div>
@@ -165,7 +165,7 @@ const Services: React.FC = () => {
                         className="p-4 rounded-2xl flex-shrink-0"
                         style={{ background: `${service.color}15`, color: service.color }}
                       >
-                        {service.icon}
+                        <service.Icon size={32} />
                       </div>
                       <div>
                         <div className="flex items-center gap-3 mb-1">
@@ -197,13 +197,17 @@ const Services: React.FC = () => {
                       <Link to="/contact" className="btn-solar flex items-center gap-2">
                         Get Quote <ArrowRight size={16} />
                       </Link>
-                      <Link
-                        to={`/services#${service.id}`}
-                        className="flex items-center gap-2 text-sm font-semibold"
+                      <a
+                        href={`#${service.id}`}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          document.getElementById(service.id)?.scrollIntoView({ behavior: 'smooth' })
+                        }}
+                        className="flex items-center gap-2 text-sm font-semibold cursor-pointer"
                         style={{ color: service.color }}
                       >
                         Learn more <ArrowRight size={14} />
-                      </Link>
+                      </a>
                     </div>
                   </div>
 
@@ -244,10 +248,10 @@ const Services: React.FC = () => {
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: <Star size={24} />, stat: '4.9★', label: 'Customer Rating', color: '#FDB813' },
-              { icon: <Shield size={24} />, stat: '25 Yrs', label: 'Panel Warranty', color: '#2563EB' },
-              { icon: <Clock size={24} />, stat: '48 Hrs', label: 'Installation Time', color: '#10B981' },
-              { icon: <Headphones size={24} />, stat: '24/7', label: 'Support Available', color: '#FF8C42' },
+              { Icon: Star, stat: '4.9★', label: 'Customer Rating', color: '#FDB813' },
+              { Icon: Shield, stat: '25 Yrs', label: 'Panel Warranty', color: '#2563EB' },
+              { Icon: Clock, stat: '48 Hrs', label: 'Installation Time', color: '#10B981' },
+              { Icon: Headphones, stat: '24/7', label: 'Support Available', color: '#FF8C42' },
             ].map((item) => (
               <TiltCard key={item.label} glowColor={`${item.color}40`} intensity={8}>
                 <div className="glass-card p-6 text-center">
@@ -255,7 +259,7 @@ const Services: React.FC = () => {
                     className="inline-flex p-3 rounded-2xl mb-4"
                     style={{ background: `${item.color}15`, color: item.color }}
                   >
-                    {item.icon}
+                    <item.Icon size={24} />
                   </div>
                   <div className="text-3xl font-display font-black mb-1" style={{ color: item.color }}>
                     {item.stat}

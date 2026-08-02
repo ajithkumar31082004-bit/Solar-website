@@ -16,20 +16,20 @@ const Sidebar: React.FC<SidebarProps> = ({ role }) => {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const customerLinks = [
-    { label: 'Overview', href: '/dashboard', icon: <LayoutDashboard size={18} /> },
-    { label: 'My Installations', href: '/dashboard/installations', icon: <Zap size={18} /> },
-    { label: 'Invoices', href: '/dashboard/invoices', icon: <FileText size={18} /> },
-    { label: 'Payments', href: '/dashboard/payments', icon: <DollarSign size={18} /> },
-    { label: 'Service Requests', href: '/dashboard/service-requests', icon: <Wrench size={18} /> },
+    { label: 'Overview', href: '/dashboard', Icon: LayoutDashboard },
+    { label: 'My Installations', href: '/dashboard/installations', Icon: Zap },
+    { label: 'Invoices', href: '/dashboard/invoices', Icon: FileText },
+    { label: 'Payments', href: '/dashboard/payments', Icon: DollarSign },
+    { label: 'Service Requests', href: '/dashboard/service-requests', Icon: Wrench },
   ]
 
   const adminLinks = [
-    { label: 'Admin Home', href: '/admin', icon: <LayoutDashboard size={18} /> },
-    { label: 'Analytics', href: '/admin/analytics', icon: <BarChart3 size={18} /> },
-    { label: 'Products', href: '/admin/products', icon: <Box size={18} /> },
-    { label: 'Customers', href: '/admin/customers', icon: <Users size={18} /> },
-    { label: 'Technicians', href: '/admin/technicians', icon: <Wrench size={18} /> },
-    { label: 'Reports', href: '/admin/reports', icon: <FileText size={18} /> },
+    { label: 'Admin Home', href: '/admin', Icon: LayoutDashboard },
+    { label: 'Analytics', href: '/admin/analytics', Icon: BarChart3 },
+    { label: 'Products', href: '/admin/products', Icon: Box },
+    { label: 'Customers', href: '/admin/customers', Icon: Users },
+    { label: 'Technicians', href: '/admin/technicians', Icon: Wrench },
+    { label: 'Reports', href: '/admin/reports', Icon: FileText },
   ]
 
   const links = role === 'admin' ? adminLinks : customerLinks
@@ -64,7 +64,7 @@ const Sidebar: React.FC<SidebarProps> = ({ role }) => {
                 : 'text-white/70 hover:text-white hover:bg-white/5'}
             `}
           >
-            {link.icon}
+            <link.Icon size={18} />
             {link.label}
           </NavLink>
         ))}

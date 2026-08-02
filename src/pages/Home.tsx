@@ -16,13 +16,13 @@ const QuickStats: React.FC = () => (
     <div className="container-custom px-4">
       <div className="flex flex-wrap items-center justify-center gap-8 text-center">
         {[
-          { icon: <TrendingUp size={18} />, stat: '40%', label: 'Average Bill Reduction' },
-          { icon: <DollarSign size={18} />, stat: '₹1.2Cr', label: 'Avg Lifetime Savings' },
-          { icon: <Leaf size={18} />, stat: '2.5T', label: 'CO₂ Saved Per System' },
-          { icon: <Zap size={18} />, stat: '48hrs', label: 'Installation Time' },
+          { Icon: TrendingUp, stat: '40%', label: 'Average Bill Reduction' },
+          { Icon: DollarSign, stat: '₹1.2Cr', label: 'Avg Lifetime Savings' },
+          { Icon: Leaf, stat: '2.5T', label: 'CO₂ Saved Per System' },
+          { Icon: Zap, stat: '48hrs', label: 'Installation Time' },
         ].map((item) => (
           <div key={item.label} className="flex items-center gap-3">
-            <div className="text-[#0F172A]/70">{item.icon}</div>
+            <div className="text-[#0F172A]/70"><item.Icon size={18} /></div>
             <div className="text-left">
               <div className="text-xl font-display font-black text-[#0F172A]">{item.stat}</div>
               <div className="text-[10px] font-semibold text-[#0F172A]/60 uppercase tracking-wider">{item.label}</div>

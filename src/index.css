@@ -325,10 +325,15 @@ body {
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
     font-size: 0.75rem;
-    font-weight: 600;
-    background: rgba(253, 184, 19, 0.1);
+    font-weight: 700;
+    background: rgba(245, 158, 11, 0.15);
+    color: #D97706;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  .dark .tag-solar {
+    background: rgba(253, 184, 19, 0.15);
     color: #FDB813;
-    border: 1px solid rgba(253, 184, 19, 0.2);
+    border: 1px solid rgba(253, 184, 19, 0.3);
   }
 
   .tag-blue {
@@ -338,10 +343,15 @@ body {
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
     font-size: 0.75rem;
-    font-weight: 600;
-    background: rgba(37, 99, 235, 0.1);
+    font-weight: 700;
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563EB;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+  }
+  .dark .tag-blue {
+    background: rgba(37, 99, 235, 0.15);
     color: #60A5FA;
-    border: 1px solid rgba(37, 99, 235, 0.2);
+    border: 1px solid rgba(37, 99, 235, 0.3);
   }
 
   .tag-green {
@@ -351,10 +361,15 @@ body {
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
     font-size: 0.75rem;
-    font-weight: 600;
-    background: rgba(16, 185, 129, 0.1);
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  .dark .tag-green {
+    background: rgba(16, 185, 129, 0.15);
     color: #34D399;
-    border: 1px solid rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.3);
   }
 
   /* Divider */

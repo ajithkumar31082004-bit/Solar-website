@@ -100,7 +100,7 @@ const AIRecommendation: React.FC = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Hero */}
-      <section className="pt-32 pb-16 bg-[#0F172A] relative overflow-hidden">
+      <section className="pt-36 sm:pt-40 lg:pt-44 pb-16 bg-[#0F172A] relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.08)_0%,transparent_60%)]" />
         {/* Animated neural network decoration */}
         <div className="absolute inset-0 overflow-hidden opacity-20">
@@ -344,9 +344,9 @@ const AIRecommendation: React.FC = () => {
                 {/* Recommended Products */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   {[
-                    { title: 'Recommended Panel', data: result?.panel, icon: <Sun size={22} />, color: '#FDB813', emoji: '🌞' },
-                    { title: 'Recommended Inverter', data: result?.inverter, icon: <Zap size={22} />, color: '#2563EB', emoji: '⚡' },
-                    ...(result?.battery ? [{ title: 'Recommended Battery', data: result.battery, icon: <Battery size={22} />, color: '#10B981', emoji: '🔋' }] : []),
+                    { title: 'Recommended Panel', data: result?.panel, Icon: Sun, color: '#FDB813', emoji: '🌞' },
+                    { title: 'Recommended Inverter', data: result?.inverter, Icon: Zap, color: '#2563EB', emoji: '⚡' },
+                    ...(result?.battery ? [{ title: 'Recommended Battery', data: result.battery, Icon: Battery, color: '#10B981', emoji: '🔋' }] : []),
                   ].map((item) => (
                     <TiltCard key={item.title} glowColor={`${item.color}40`} intensity={8}>
                       <div className="glass-card p-6 h-full">

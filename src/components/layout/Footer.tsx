@@ -38,11 +38,11 @@ const footerLinks = {
 }
 
 const socials = [
-  { icon: <Globe size={18} />, href: '#', label: 'Facebook' },
-  { icon: <MessageCircle size={18} />, href: '#', label: 'Twitter' },
-  { icon: <Share2 size={18} />, href: '#', label: 'Instagram' },
-  { icon: <ExternalLink size={18} />, href: '#', label: 'LinkedIn' },
-  { icon: <Play size={18} />, href: '#', label: 'YouTube' },
+  { Icon: Globe, href: '#', label: 'Facebook' },
+  { Icon: MessageCircle, href: '#', label: 'Twitter' },
+  { Icon: Share2, href: '#', label: 'Instagram' },
+  { Icon: ExternalLink, href: '#', label: 'LinkedIn' },
+  { Icon: Play, href: '#', label: 'YouTube' },
 ]
 
 const awards = [
@@ -121,12 +121,12 @@ const Footer: React.FC = () => {
             {/* Contact Info */}
             <div className="space-y-3 mb-6">
               {[
-                { icon: <Phone size={14} />, text: '+91 1800-123-4567' },
-                { icon: <Mail size={14} />, text: 'hello@solartech.ai' },
-                { icon: <MapPin size={14} />, text: 'Mumbai, Maharashtra, India' },
+                { Icon: Phone, text: '+91 1800-123-4567' },
+                { Icon: Mail, text: 'hello@solartech.ai' },
+                { Icon: MapPin, text: 'Mumbai, Maharashtra, India' },
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-2.5 text-sm text-white/50 hover:text-[#FDB813] transition-colors">
-                  <span className="text-[#FDB813]/60">{item.icon}</span>
+                  <span className="text-[#FDB813]/60"><item.Icon size={14} /></span>
                   {item.text}
                 </div>
               ))}
@@ -139,9 +139,9 @@ const Footer: React.FC = () => {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-white/40 hover:text-[#FDB813] bg-white/5 hover:bg-[rgba(253,184,19,0.1)] border border-white/5 hover:border-[rgba(253,184,19,0.2)] transition-all duration-200"
+                  className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-[#FDB813] hover:bg-white/10 hover:border-[#FDB813]/30 transition-all"
                 >
-                  {s.icon}
+                  <s.Icon size={16} />
                 </a>
               ))}
             </div>

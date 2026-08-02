@@ -68,17 +68,17 @@ const CustomerDashboard: React.FC = () => {
         {/* Metrics Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {[
-            { label: 'Today\'s Generation', value: '28.4 kWh', change: '+12% vs yesterday', color: '#FDB813', icon: <Sun size={22} /> },
-            { label: 'Monthly Bill Saved', value: '₹4,850', change: '84% bill offset', color: '#10B981', icon: <DollarSign size={22} /> },
-            { label: 'Total Carbon Saved', value: '1.2 Tons', change: 'Equivalent to 48 trees', color: '#2563EB', icon: <Leaf size={22} /> },
-            { label: 'Active Warranty', value: '24.2 Yrs', change: 'Waaree 400W PERC', color: '#FF8C42', icon: <ShieldCheck size={22} /> },
+            { label: 'Today\'s Generation', value: '28.4 kWh', change: '+12% vs yesterday', color: '#FDB813', Icon: Sun },
+            { label: 'Monthly Bill Saved', value: '₹4,850', change: '84% bill offset', color: '#10B981', Icon: DollarSign },
+            { label: 'Total Carbon Saved', value: '1.2 Tons', change: 'Equivalent to 48 trees', color: '#2563EB', Icon: Leaf },
+            { label: 'Active Warranty', value: '24.2 Yrs', change: 'Waaree 400W PERC', color: '#FF8C42', Icon: ShieldCheck },
           ].map((m) => (
             <TiltCard key={m.label} glowColor={`${m.color}30`} intensity={6}>
               <div className="glass-card p-6 h-full">
                 <div className="flex justify-between items-start mb-4">
                   <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">{m.label}</span>
                   <div className="p-2.5 rounded-xl" style={{ background: `${m.color}15`, color: m.color }}>
-                    {m.icon}
+                    <m.Icon size={22} />
                   </div>
                 </div>
                 <div className="text-2xl font-display font-black text-[var(--text-primary)] mb-1">{m.value}</div>
@@ -101,20 +101,21 @@ const CustomerDashboard: React.FC = () => {
               {/* Weather simulation buttons */}
               <div className="flex items-center gap-2">
                 {[
-                  { id: 'sunny', label: 'Sunny', icon: <Sun size={14} /> },
-                  { id: 'cloudy', label: 'Cloudy', icon: <Cloud size={14} /> },
-                  { id: 'rainy', label: 'Rainy', icon: <CloudRain size={14} /> },
+                  { id: 'sunny', label: 'Sunny', Icon: Sun },
+                  { id: 'cloudy', label: 'Cloudy', Icon: Cloud },
+                  { id: 'rainy', label: 'Rainy', Icon: CloudRain },
                 ].map(w => (
                   <button
                     key={w.id}
                     onClick={() => setWeather(w.id as any)}
-                    className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       weather === w.id
-                        ? 'bg-[#FDB813] text-[#0F172A]'
-                        : 'bg-white/5 border border-white/10 text-white/60 hover:text-white'
+                        ? 'bg-[#FDB813] text-[#0F172A] shadow-md'
+                        : 'bg-[var(--bg-primary)] text-[var(--text-muted)] hover:text-[#FDB813] border border-[var(--border-color)]'
                     }`}
                   >
-                    {w.icon} {w.label}
+                    <w.Icon size={14} />
+                    {w.label}
                   </button>
                 ))}
               </div>

@@ -53,17 +53,17 @@ const AdminDashboard: React.FC = () => {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {[
-            { label: 'Total Revenue (YTD)', value: '₹4.44 Cr', change: '+24.5%', isUp: true, color: '#FDB813', icon: <DollarSign size={22} /> },
-            { label: 'Total Active Customers', value: '10,482', change: '+380 this mo', isUp: true, color: '#2563EB', icon: <Users size={22} /> },
-            { label: 'Installed Capacity', value: '524 MW', change: '+18 MW this mo', isUp: true, color: '#10B981', icon: <Zap size={22} /> },
-            { label: 'Pending Installations', value: '34 Sites', change: '-4 vs last wk', isUp: false, color: '#FF8C42', icon: <Box size={22} /> },
+            { label: 'Total Revenue (YTD)', value: '₹4.44 Cr', change: '+24.5%', isUp: true, color: '#FDB813', Icon: DollarSign },
+            { label: 'Total Active Customers', value: '10,482', change: '+380 this mo', isUp: true, color: '#2563EB', Icon: Users },
+            { label: 'Installed Capacity', value: '524 MW', change: '+18 MW this mo', isUp: true, color: '#10B981', Icon: Zap },
+            { label: 'Pending Installations', value: '34 Sites', change: '-4 vs last wk', isUp: false, color: '#FF8C42', Icon: Box },
           ].map((s) => (
             <TiltCard key={s.label} glowColor={`${s.color}30`} intensity={6}>
               <div className="glass-card p-6 h-full">
                 <div className="flex justify-between items-start mb-4">
                   <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">{s.label}</span>
                   <div className="p-2.5 rounded-xl" style={{ background: `${s.color}15`, color: s.color }}>
-                    {s.icon}
+                    <s.Icon size={22} />
                   </div>
                 </div>
                 <div className="text-2xl font-display font-black text-[var(--text-primary)] mb-1">{s.value}</div>

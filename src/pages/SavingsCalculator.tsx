@@ -83,7 +83,7 @@ const SavingsCalculator: React.FC = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Hero */}
-      <section className="pt-32 pb-16 bg-[#0F172A] relative overflow-hidden">
+      <section className="pt-36 sm:pt-40 lg:pt-44 pb-16 bg-[#0F172A] relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.06)_0%,transparent_60%)]" />
         <div className="container-custom px-4 text-center relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
@@ -207,12 +207,12 @@ const SavingsCalculator: React.FC = () => {
                     {/* Key Metrics Grid */}
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                       {[
-                        { label: 'System Size', value: `${result.recommendedCapacity} kW`, color: '#FDB813', icon: <Zap size={18} /> },
-                        { label: 'Monthly Savings', value: `₹${Math.round(result.monthlyBillSaving).toLocaleString()}`, color: '#10B981', icon: <DollarSign size={18} /> },
-                        { label: 'Annual Savings', value: `₹${Math.round(result.annualSaving).toLocaleString()}`, color: '#2563EB', icon: <TrendingUp size={18} /> },
-                        { label: 'Government Subsidy', value: `₹${Math.round(result.governmentSubsidy).toLocaleString()}`, color: '#FF8C42', icon: <Home size={18} /> },
-                        { label: 'Payback Period', value: `${result.paybackPeriod.toFixed(1)} Yrs`, color: '#7C3AED', icon: <ArrowRight size={18} /> },
-                        { label: 'CO₂ Saved/Year', value: `${Math.round(result.carbonSaved)} kg`, color: '#059669', icon: <Leaf size={18} /> },
+                        { label: 'System Size', value: `${result.recommendedCapacity} kW`, color: '#FDB813', Icon: Zap },
+                        { label: 'Monthly Savings', value: `₹${Math.round(result.monthlyBillSaving).toLocaleString()}`, color: '#10B981', Icon: DollarSign },
+                        { label: 'Annual Savings', value: `₹${Math.round(result.annualSaving).toLocaleString()}`, color: '#2563EB', Icon: TrendingUp },
+                        { label: 'Government Subsidy', value: `₹${Math.round(result.governmentSubsidy).toLocaleString()}`, color: '#FF8C42', Icon: Home },
+                        { label: 'Payback Period', value: `${result.paybackPeriod.toFixed(1)} Yrs`, color: '#7C3AED', Icon: ArrowRight },
+                        { label: 'CO₂ Saved/Year', value: `${Math.round(result.carbonSaved)} kg`, color: '#059669', Icon: Leaf },
                       ].map((item) => (
                         <motion.div
                           key={item.label}
@@ -222,7 +222,7 @@ const SavingsCalculator: React.FC = () => {
                           className="glass-card p-4 text-center"
                         >
                           <div className="inline-flex p-2 rounded-lg mb-2" style={{ background: `${item.color}15`, color: item.color }}>
-                            {item.icon}
+                            <item.Icon size={18} />
                           </div>
                           <div className="text-lg font-display font-black" style={{ color: item.color }}>{item.value}</div>
                           <p className="text-[var(--text-muted)] text-[10px] mt-0.5">{item.label}</p>

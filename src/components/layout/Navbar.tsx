@@ -15,47 +15,47 @@ import { clsx } from 'clsx'
 interface NavItem {
   label: string
   href?: string
-  icon?: React.ReactNode
+  Icon?: React.ComponentType<{ size?: number; className?: string }>
   children?: NavItem[]
 }
 
 const navItems: NavItem[] = [
-  { label: 'Home', href: '/', icon: <Home size={16} /> },
+  { label: 'Home', href: '/', Icon: Home },
   {
     label: 'Products',
-    icon: <Box size={16} />,
+    Icon: Box,
     children: [
-      { label: 'Solar Panels', href: '/products?category=solar-panel', icon: <Zap size={14} /> },
-      { label: 'Inverters', href: '/products?category=inverter', icon: <Zap size={14} /> },
-      { label: 'Batteries', href: '/products?category=battery', icon: <Shield size={14} /> },
-      { label: 'Complete Systems', href: '/products?category=complete-system', icon: <Box size={14} /> },
-      { label: 'All Products', href: '/products', icon: <Search size={14} /> },
+      { label: 'Solar Panels', href: '/products?category=solar-panel', Icon: Zap },
+      { label: 'Inverters', href: '/products?category=inverter', Icon: Zap },
+      { label: 'Batteries', href: '/products?category=battery', Icon: Shield },
+      { label: 'Complete Systems', href: '/products?category=complete-system', Icon: Box },
+      { label: 'All Products', href: '/products', Icon: Search },
     ],
   },
   {
     label: 'Services',
-    icon: <Briefcase size={16} />,
+    Icon: Briefcase,
     children: [
-      { label: 'Residential', href: '/services#residential', icon: <Home size={14} /> },
-      { label: 'Commercial', href: '/services#commercial', icon: <Briefcase size={14} /> },
-      { label: 'Industrial', href: '/services#industrial', icon: <Shield size={14} /> },
-      { label: 'Maintenance & AMC', href: '/services#maintenance', icon: <Settings size={14} /> },
+      { label: 'Residential', href: '/services#residential', Icon: Home },
+      { label: 'Commercial', href: '/services#commercial', Icon: Briefcase },
+      { label: 'Industrial', href: '/services#industrial', Icon: Shield },
+      { label: 'Maintenance & AMC', href: '/services#maintenance', Icon: Settings },
     ],
   },
   {
     label: 'Tools',
-    icon: <Calculator size={16} />,
+    Icon: Calculator,
     children: [
-      { label: '3D Configurator', href: '/configurator', icon: <Sliders size={14} /> },
-      { label: 'EMI Calculator', href: '/emi-calculator', icon: <Calculator size={14} /> },
-      { label: 'Savings Calculator', href: '/savings-calculator', icon: <Zap size={14} /> },
-      { label: 'AI Recommendation', href: '/ai-recommendation', icon: <Brain size={14} /> },
+      { label: '3D Configurator', href: '/configurator', Icon: Sliders },
+      { label: 'EMI Calculator', href: '/emi-calculator', Icon: Calculator },
+      { label: 'Savings Calculator', href: '/savings-calculator', Icon: Zap },
+      { label: 'AI Recommendation', href: '/ai-recommendation', Icon: Brain },
     ],
   },
-  { label: 'Projects', href: '/projects', icon: <FolderOpen size={16} /> },
-  { label: 'Blog', href: '/blog', icon: <BookOpen size={16} /> },
-  { label: 'About', href: '/about', icon: <Info size={16} /> },
-  { label: 'Contact', href: '/contact', icon: <Phone size={16} /> },
+  { label: 'Projects', href: '/projects', Icon: FolderOpen },
+  { label: 'Blog', href: '/blog', Icon: BookOpen },
+  { label: 'About', href: '/about', Icon: Info },
+  { label: 'Contact', href: '/contact', Icon: Phone },
 ]
 
 const Navbar: React.FC = () => {
@@ -97,10 +97,10 @@ const Navbar: React.FC = () => {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
         className={clsx(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           isScrolled
-            ? 'glass-nav shadow-lg py-2'
-            : 'bg-transparent py-4'
+            ? 'bg-[#0F172A]/90 backdrop-blur-xl shadow-xl py-2.5 border-b border-white/10'
+            : 'bg-[#0F172A]/80 backdrop-blur-lg py-3.5 border-b border-white/10'
         )}
       >
         <div className="container-custom flex items-center justify-between px-4 sm:px-6">
@@ -351,7 +351,7 @@ const Navbar: React.FC = () => {
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center gap-3 py-3.5 text-white/80 hover:text-[#FDB813] transition-colors"
                       >
-                        <span className="text-[#FDB813]/60">{item.icon}</span>
+                        <span className="text-[#FDB813]/60">{item.Icon && <item.Icon size={16} />}</span>
                         <span className="font-medium">{item.label}</span>
                       </Link>
                     ) : (
@@ -361,7 +361,7 @@ const Navbar: React.FC = () => {
                           className="w-full flex items-center justify-between py-3.5 text-white/80 hover:text-[#FDB813] transition-colors"
                         >
                           <div className="flex items-center gap-3">
-                            <span className="text-[#FDB813]/60">{item.icon}</span>
+                            <span className="text-[#FDB813]/60">{item.Icon && <item.Icon size={16} />}</span>
                             <span className="font-medium">{item.label}</span>
                           </div>
                           <ChevronDown size={14} className={clsx('transition-transform', activeMenu === item.label && 'rotate-180')} />
@@ -381,7 +381,7 @@ const Navbar: React.FC = () => {
                                     onClick={() => setMobileOpen(false)}
                                     className="flex items-center gap-2.5 py-2.5 px-3 rounded-lg text-sm text-white/70 hover:text-[#FDB813] hover:bg-white/5 transition-all"
                                   >
-                                    <span className="text-[#FDB813]">{child.icon}</span>
+                                    <span className="text-[#FDB813]">{child.Icon && <child.Icon size={14} />}</span>
                                     {child.label}
                                   </Link>
                                 ))}
